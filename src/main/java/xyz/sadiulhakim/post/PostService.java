@@ -1,5 +1,6 @@
 package xyz.sadiulhakim.post;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,5 +26,10 @@ public class PostService {
     @Transactional
     public void delete(long id) {
         repository.deleteById(id);
+    }
+
+    public Post findById(long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Post is not found with id " + id));
     }
 }
