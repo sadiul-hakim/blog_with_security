@@ -33,6 +33,9 @@ public class User implements Serializable {
     @Column(length = 100, nullable = false)
     private String password;
 
+    @Column(length = 55, nullable = false)
+    private String role;
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
